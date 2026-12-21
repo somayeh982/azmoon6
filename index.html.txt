@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست دانلودهای من</title>
+    <style>
+        /* استایل‌های ساده برای زیبایی */
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .download-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .download-item:last-child {
+            border-bottom: none;
+        }
+        .file-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .file-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .file-size {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+        .download-btn {
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📂 لیست دانلودها</h1>
+
+    <div class="download-container">
+        
+        <!-- آیتم اول -->
+        <div class="download-item">
+            <div class="file-info">
+                <span class="file-name">عربی هفتم</span>
+                <span class="file-size">حجم: 15 MB</span>
+            </div>
+            <a href="files/arabi7.pdf" class="download-btn" download>دانلود</a>
+        </div>
+
+        <!-- آیتم دوم -->
+        <div class="download-item">
+            <div class="file-info">
+                <span class="file-name">انگلیسی هفتم </span>
+                <span class="file-size">حجم 12 MB</span>
+            </div>
+            <a href="files/english7.pdf" class="download-btn" download>دانلود</a>
+        </div>
+
+        <!-- آیتم سوم -->
+        <div class="download-item">
+            <div class="file-info">
+                <span class="file-name">علوم هفتم </span>
+                <span class="file-size">حجم: 13 MB</span>
+            </div>
+            <a href="files/science7.pdf" class="download-btn" download>دانلود</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
