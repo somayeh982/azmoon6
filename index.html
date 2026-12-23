@@ -1,32 +1,97 @@
 
 
+
 ```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مرکز دانلود هوشمند آزمون و کتاب</title>
+    <title>مرکز هوشمند دانلود آزمون و کتاب</title>
 
-    <!-- اضافه کردن کتابخانه آیکون‌های Font Awesome برای آیکون‌های رنگی و زنده -->
+    <!-- کتابخانه آیکون‌ها -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        / استایل‌های پایه /
+        / تعریف متغیرهای رنگی برای مدیریت آسان حالت تاریک و روشن /
+        :root {
+            --bg-color: #f0f2f5;
+            --container-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-sub: #7f8c8d;
+            --accent-color: #3498db;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --item-hover: #f8f9fa;
+            --border-color: #eee;
+        }
+
+        / متغیرهای حالت تاریک /
+        body.dark-mode {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #b0b0b0;
+            --accent-color: #3498db;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --item-hover: #252525;
+            --border-color: #333;
+        }
+
         body {
             font-family: Tahoma, Arial, sans-serif;
-            background-color: #f0f2f5;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 20px;
             margin: 0;
-            color: #333;
+            transition: all 0.4s ease;
         }
 
-        h1 { margin-bottom: 20px; color: #2c3e50; }
+        / دکمه تغییر حالت /
+        .mode-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            cursor: pointer;
+            background: var(--container-bg);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            border: none;
+            z-index: 1000;
+            transition: 0.3s;
+        }
 
-        / استایل نوار جستجو /
+        h1 { margin-top: 40px; margin-bottom: 10px; font-size: 1.8em; }
+
+        / بخش فایل‌های ویژه (Featured) */
+        .featured-card {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+
+            box-shadow: 0 15px 35px rgba(37, 117, 252, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+        .featured-card i { font-size: 2.5em; }
+        .featured-info h3 { margin: 0; font-size: 1.1em; }
+        .featured-info p { margin: 5px 0 0; font-size: 0.85em; opacity: 0.9; }
+
+        /* نوار جستجو /
         .search-container {
             width: 100%;
             max-width: 500px;
@@ -36,129 +101,120 @@
         .search-container i {
             position: absolute;
             right: 15px;
-            top: 15px;
-            color: #3498db;
+            top: 14px;
+            color: var(--accent-color);
         }
         .search-input {
             width: 100%;
             padding: 12px 45px 12px 15px;
             border-radius: 25px;
-            border: 2px solid #ddd;
+            border: 2px solid var(--border-color);
+            background: var(--container-bg);
+            color: var(--text-main);
             font-size: 1em;
             outline: none;
             transition: 0.3s;
             box-sizing: border-box;
         }
-        .search-input:focus { border-color: #3498db; box-shadow: 0 0 8px rgba(52, 152, 219, 0.3); }
 
-        / استایل کانتینر اصلی /
+        / کانتینر لیست دانلود /
         .main-container {
             width: 100%;
             max-width: 500px;
-            background: white;
-            padding: 10px;
+            background: var(--container-bg);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
             margin-bottom: 30px;
         }
 
-        / استایل آیتم‌های دانلود */
         .download-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 18px 20px;
-            border-bottom: 1px solid #f1f1f1;
+            border-bottom: 1px solid var(--border-color);
             transition: 0.3s;
         }
-
-        .download-item:hover { background-color: #fcfcfc; }
+        .download-item:hover { background-color: var(--item-hover); }
         .download-item:last-child { border-bottom: none; }
 
         .file-info { display: flex; align-items: center; gap: 15px; }
-
-        /* آیکون‌های رنگی در کنار اسم درس /
-        .file-icon {
-            font-size: 1.5em;
-            width: 35px;
-            text-align: center;
-        }
-        .icon-arabi { color: #e67e22; } / نارنجی /
-        .icon-english { color: #3498db; } / آبی /
-        .icon-science { color: #2ecc71; } / سبز /
+        .file-icon { font-size: 1.4em; width: 35px; text-align: center; }
+        .icon-arabi { color: #e67e22; }
+        .icon-english { color: #3498db; }
+        .icon-science { color: #2ecc71; }
 
         .text-info { display: flex; flex-direction: column; }
-        .file-name { font-weight: bold; color: #2c3e50; font-size: 1.05em; }
-        .file-desc { font-size: 0.8em; color: #7f8c8d; }
+        .file-name { font-weight: bold; color: var(--text-main); }
+        .file-desc { font-size: 0.8em; color: var(--text-sub); }
 
         .download-btn {
             background-color: #27ae60;
             color: white;
             text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: bold;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: 0.3s;
         }
-        .download-btn:hover { background-color: #219150; transform: scale(1.05); }
+        .download-btn:hover { transform: scale(1.1); background-color: #219150; }
 
-        / استایل سوالات متداول (FAQ) پیشرفته /
+        / بخش سوالات متداول */
         .faq-container {
             width: 100%;
             max-width: 500px;
-            background: white;
+            background: var(--container-bg);
             padding: 25px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 50px;
         }
-        .faq-title {
-            text-align: center;
-            font-size: 1.4em;
-            margin-bottom: 20px;
-            color: #2c3e50;
-        }
+        .faq-title { text-align: center; margin-bottom: 20px; color: var(--text-main); }
         .faq-item {
             margin-bottom: 15px;
             padding: 15px;
             border-radius: 12px;
-            background: #f9fbff;
-            border-right: 5px solid #3498db; / یک خط رنگی در کنار سوال /
+            background: var(--bg-color);
+            border-right: 4px solid var(--accent-color);
         }
-        .faq-question {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .faq-question i { color: #3498db; font-size: 1.1em; }
-        .faq-answer {
-            font-size: 0.9em;
-            color: #5d6d7e;
-            line-height: 1.7;
-            margin-right: 25px;
-        }
+        .faq-question { font-weight: bold; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .faq-answer { font-size: 0.85em; color: var(--text-sub); line-height: 1.6; }
 
-        / مخفی کردن برای جستجو */
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <h1><i class="fas fa-graduation-cap" style="color: #2c3e50;"></i> پنل دانلود هوشمند</h1>
+    <!-- دکمه تغییر حالت تاریک/روشن -->
+    <button class="mode-switcher" onclick="toggleMode()" id="modeBtn">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <h1><i class="fas fa-rocket" style="color: var(--accent-color);"></i> پنل هوشمند دانلود</h1>
+
+    <!-- بخش فایل‌های ویژه -->
+    <div class="featured-card">
+        <i class="fas fa-star"></i>
+        <div class="featured-info">
+
+            <h3>فایل پردانلود هفته!</h3>
+            <p>کتاب علوم هفتم نسخه جدید منتشر شد.</p>
+        </div>
+    </div>
 
     <!-- نوار جستجو -->
     <div class="search-container">
         <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" class="search-input" placeholder="نام درس را جستجو کنید..." onkeyup="searchFiles()">
+        <input type="text" id="searchInput" class="search-input" placeholder="نام درس را جستجو کن..." onkeyup="searchFiles()">
     </div>
 
     <!-- لیست دانلودها -->
     <div class="main-container" id="fileList">
 
-        <!-- آیتم عربی -->
         <div class="download-item">
             <div class="file-info">
                 <div class="file-icon icon-arabi"><i class="fas fa-book-open"></i></div>
@@ -170,7 +226,6 @@
             <a href="files/arabi7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
 
-        <!-- آیتم انگلیسی -->
         <div class="download-item">
             <div class="file-info">
                 <div class="file-icon icon-english"><i class="fas fa-language"></i></div>
@@ -182,10 +237,8 @@
             <a href="files/english7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
 
-        <!-- آیتم علوم -->
         <div class="download-item">
             <div class="file-info">
-
                 <div class="file-icon icon-science"><i class="fas fa-flask"></i></div>
                 <div class="text-info">
                     <span class="file-name">علوم هفتم</span>
@@ -197,32 +250,23 @@
 
     </div>
 
-    <!-- بخش سوالات متداول پیشرفته -->
+    <!-- بخش سوالات متداول -->
     <div class="faq-container">
-        <h2 class="faq-title"><i class="fas fa-question-circle" style="color: #e74c3c;"></i> سوالات متداول</h2>
+        <h2 class="faq-title">❓ سوالات متداول</h2>
 
         <div class="faq-item">
-            <div class="faq-question">
-                <i class="fas fa-check-circle"></i>
-                <span>آیا فایل‌ها رایگان هستند؟</span>
-            </div>
-            <div class="faq-answer">بله، تمام منابع آموزشی در این سایت به صورت کاملاً رایگان و برای حمایت از دانش‌آموزان قرار داده شده‌اند.</div>
+            <div class="faq-question"><i class="fas fa-check-circle" style="color: #2ecc71;"></i> آیا فایل‌ها رایگان هستند؟</div>
+            <div class="faq-answer">بله، تمام منابع آموزشی در این سایت به صورت کاملاً رایگان قرار داده شده‌اند.</div>
         </div>
 
         <div class="faq-item" style="border-right-color: #e67e22;">
-            <div class="faq-question">
-                <i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i>
-                <span>اگر دانلود نشد چه کنم؟</span>
-            </div>
-            <div class="faq-answer">ابتدا صفحه را رفرش کنید. اگر مشکل ادامه داشت، از مرورگر دیگری مثل Chrome یا Firefox استفاده کنید.</div>
+            <div class="faq-question"><i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i> اگر دانلود نشد؟</div>
+            <div class="faq-answer">صفحه را رفرش کنید یا از مرورگر دیگری استفاده کنید.</div>
         </div>
 
-        <div class="faq-item" style="border-right-color: #2ecc71;">
-            <div class="faq-question">
-                <i class="fas fa-paper-plane" style="color: #2ecc71;"></i>
-                <span>چطور فایل جدید بخواهم؟</span>
-            </div>
-            <div class="faq-answer">می‌توانید نام کتاب مورد نظر را در بخش تماس با ما یا شبکه‌های اجتماعی برای ما ارسال کنید.</div>
+        <div class="faq-item" style="border-right-color: #3498db;">
+            <div class="faq-question"><i class="fas fa-paper-plane" style="color: #3498db;"></i> درخواست فایل جدید؟</div>
+            <div class="faq-answer">نام کتاب مورد نظر را برای ما ارسال کنید تا در اولین فرصت قرار دهیم.</div>
         </div>
     </div>
 
@@ -239,6 +283,21 @@
                 } else {
                     items[i].classList.add('hidden');
                 }
+            }
+        }
+
+        // تابع تغییر حالت تاریک و روشن
+        function toggleMode() {
+
+            const body = document.body;
+            const btn = document.getElementById('modeBtn');
+
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                btn.innerHTML = '<i class="fas fa-sun"></i>'; // آیکون خورشید برای حالت روشن
+            } else {
+                btn.innerHTML = '<i class="fas fa-moon"></i>'; // آیکون ماه برای حالت تاریک
             }
         }
     </script>
