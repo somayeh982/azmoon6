@@ -6,191 +6,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دانلود رایگان کتاب و آزمون</title>
+    <title>مرکز دانلود هوشمند آزمون و کتاب</title>
+
+    <!-- اضافه کردن کتابخانه آیکون‌های Font Awesome برای آیکون‌های رنگی و زنده -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        / ۱. استایل‌های اصلی بدنه و فونت /
+        / استایل‌های پایه /
         body {
             font-family: Tahoma, Arial, sans-serif;
-            background-color: #f4f4f9;
+            background-color: #f0f2f5;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 20px;
             margin: 0;
-        }
-
-        h1 {
             color: #333;
-            margin-bottom: 30px;
         }
 
-        / ۲. استایل کانتینر لیست دانلودها /
-        .download-container {
+        h1 { margin-bottom: 20px; color: #2c3e50; }
+
+        / استایل نوار جستجو /
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            margin-bottom: 25px;
+        }
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: #3498db;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border-radius: 25px;
+            border: 2px solid #ddd;
+            font-size: 1em;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .search-input:focus { border-color: #3498db; box-shadow: 0 0 8px rgba(52, 152, 219, 0.3); }
+
+        / استایل کانتینر اصلی /
+        .main-container {
             width: 100%;
             max-width: 500px;
             background: white;
             padding: 10px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
         }
 
+        / استایل آیتم‌های دانلود */
         .download-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid #eee;
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f1f1;
+            transition: 0.3s;
         }
 
-        .download-item:last-child {
-            border-bottom: none;
-        }
+        .download-item:hover { background-color: #fcfcfc; }
+        .download-item:last-child { border-bottom: none; }
 
-        .file-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .file-info { display: flex; align-items: center; gap: 15px; }
 
-        .file-name {
-            font-weight: bold;
-            color: #2c3e50;
-            font-size: 1.1em;
+        /* آیکون‌های رنگی در کنار اسم درس /
+        .file-icon {
+            font-size: 1.5em;
+            width: 35px;
+            text-align: center;
         }
+        .icon-arabi { color: #e67e22; } / نارنجی /
+        .icon-english { color: #3498db; } / آبی /
+        .icon-science { color: #2ecc71; } / سبز /
 
-        .file-description {
-            font-size: 0.85em;
-            color: #555;
-            background-color: #eef2f7;
-            padding: 2px 8px;
-            border-radius: 4px;
-            width: fit-content;
-        }
+        .text-info { display: flex; flex-direction: column; }
+        .file-name { font-weight: bold; color: #2c3e50; font-size: 1.05em; }
+        .file-desc { font-size: 0.8em; color: #7f8c8d; }
 
-        .file-size {
-            font-size: 0.8em;
-            color: #95a5a6;
-        }
-
-        / ۳. استایل دکمه دانلود /
         .download-btn {
             background-color: #27ae60;
             color: white;
             text-decoration: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.9em;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.85em;
             font-weight: bold;
-            transition: all 0.3s ease;
+            transition: 0.3s;
         }
+        .download-btn:hover { background-color: #219150; transform: scale(1.05); }
 
-        .download-btn:hover {
-            background-color: #219150;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-
-        / ۴. استایل بخش سوالات متداول (FAQ) */
+        / استایل سوالات متداول (FAQ) پیشرفته /
         .faq-container {
             width: 100%;
             max-width: 500px;
-
-            margin-top: 40px;
-            margin-bottom: 40px;
             background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
-
         .faq-title {
-            font-size: 1.3em;
-            color: #333;
             text-align: center;
+            font-size: 1.4em;
             margin-bottom: 20px;
-            border-bottom: 2px solid #f4f4f9;
-            padding-bottom: 10px;
+            color: #2c3e50;
         }
-
         .faq-item {
             margin-bottom: 15px;
-            border-bottom: 1px solid #f9f9f9;
-            padding-bottom: 10px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f9fbff;
+            border-right: 5px solid #3498db; / یک خط رنگی در کنار سوال /
         }
-
-        .faq-item:last-child {
-            border-bottom: none;
-        }
-
         .faq-question {
             font-weight: bold;
             color: #2c3e50;
-            font-size: 0.95em;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-question i { color: #3498db; font-size: 1.1em; }
+        .faq-answer {
+            font-size: 0.9em;
+            color: #5d6d7e;
+            line-height: 1.7;
+            margin-right: 25px;
         }
 
-        .faq-answer {
-            font-size: 0.85em;
-            color: #7f8c8d;
-            line-height: 1.6;
-        }
+        / مخفی کردن برای جستجو */
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <h1>📂 لیست دانلودها</h1>
+    <h1><i class="fas fa-graduation-cap" style="color: #2c3e50;"></i> پنل دانلود هوشمند</h1>
 
-    <!-- بخش لیست فایل‌ها -->
-    <div class="download-container">
+    <!-- نوار جستجو -->
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="نام درس را جستجو کنید..." onkeyup="searchFiles()">
+    </div>
 
+    <!-- لیست دانلودها -->
+    <div class="main-container" id="fileList">
+
+        <!-- آیتم عربی -->
         <div class="download-item">
             <div class="file-info">
-                <span class="file-name">عربی هفتم</span>
-                <span class="file-description">نسخه جدید</span>
-                <span class="file-size">حجم: 15 MB</span>
+                <div class="file-icon icon-arabi"><i class="fas fa-book-open"></i></div>
+                <div class="text-info">
+                    <span class="file-name">عربی هفتم</span>
+                    <span class="file-desc">نسخه جدید و کامل</span>
+                </div>
             </div>
-            <a href="files/arabi7.pdf" class="download-btn" download>دانلود</a>
+            <a href="files/arabi7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
 
+        <!-- آیتم انگلیسی -->
         <div class="download-item">
             <div class="file-info">
-                <span class="file-name">انگلیسی هفتم</span>
-                <span class="file-description">کتاب اصلی (ترم اول)</span>
-                <span class="file-size">حجم: 12 MB</span>
+                <div class="file-icon icon-english"><i class="fas fa-language"></i></div>
+                <div class="text-info">
+                    <span class="file-name">انگلیسی هفتم</span>
+                    <span class="file-desc">کتاب اصلی (ترم اول)</span>
+                </div>
             </div>
-            <a href="files/english7.pdf" class="download-btn" download>دانلود</a>
+            <a href="files/english7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
 
+        <!-- آیتم علوم -->
         <div class="download-item">
             <div class="file-info">
-                <span class="file-name">علوم هفتم</span>
-                <span class="file-description">چاپ امسال</span>
-                <span class="file-size">حجم: 13 MB</span>
+
+                <div class="file-icon icon-science"><i class="fas fa-flask"></i></div>
+                <div class="text-info">
+                    <span class="file-name">علوم هفتم</span>
+                    <span class="file-desc">چاپ امسال و خلاصه شده</span>
+                </div>
             </div>
-            <a href="files/science7.pdf" class="download-btn" download>دانلود</a>
+            <a href="files/science7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
 
     </div>
 
-    <!-- بخش سوالات متداول -->
+    <!-- بخش سوالات متداول پیشرفته -->
     <div class="faq-container">
-        <h2 class="faq-title">❓ سوالات متداول</h2>
+        <h2 class="faq-title"><i class="fas fa-question-circle" style="color: #e74c3c;"></i> سوالات متداول</h2>
 
         <div class="faq-item">
-            <div class="faq-question">فایل‌ها رایگان هستند؟</div>
-            <div class="faq-answer">بله، تمامی فایل‌های موجود در این سایت برای استفاده دانش‌آموزان به صورت کاملاً رایگان در دسترس است.</div>
+            <div class="faq-question">
+                <i class="fas fa-check-circle"></i>
+                <span>آیا فایل‌ها رایگان هستند؟</span>
+            </div>
+            <div class="faq-answer">بله، تمام منابع آموزشی در این سایت به صورت کاملاً رایگان و برای حمایت از دانش‌آموزان قرار داده شده‌اند.</div>
         </div>
 
-        <div class="faq-item">
-            <div class="faq-question">اگر فایلی دانلود نشد چه کنم؟</div>
-            <div class="faq-answer">لطفاً صفحه را رفرش کنید یا از مرورگر دیگری استفاده کنید. اگر مشکل حل نشد، به ما پیام دهید.</div>
+        <div class="faq-item" style="border-right-color: #e67e22;">
+            <div class="faq-question">
+                <i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i>
+                <span>اگر دانلود نشد چه کنم؟</span>
+            </div>
+            <div class="faq-answer">ابتدا صفحه را رفرش کنید. اگر مشکل ادامه داشت، از مرورگر دیگری مثل Chrome یا Firefox استفاده کنید.</div>
         </div>
 
-        <div class="faq-item">
-            <div class="faq-question">چطور فایل جدید درخواست دهم؟</div>
-            <div class="faq-answer">شما می‌توانید از طریق بخش تماس با ما یا شبکه‌های اجتماعی، نام کتاب یا فایل مورد نظر خود را ارسال کنید.</div>
+        <div class="faq-item" style="border-right-color: #2ecc71;">
+            <div class="faq-question">
+                <i class="fas fa-paper-plane" style="color: #2ecc71;"></i>
+                <span>چطور فایل جدید بخواهم؟</span>
+            </div>
+            <div class="faq-answer">می‌توانید نام کتاب مورد نظر را در بخش تماس با ما یا شبکه‌های اجتماعی برای ما ارسال کنید.</div>
         </div>
     </div>
+
+    <script>
+        // تابع جستجو
+        function searchFiles() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.getElementsByClassName('download-item');
+
+            for (let i = 0; i < items.length; i++) {
+                let fileName = items[i].getElementsByClassName('file-name')[0].innerText.toLowerCase();
+                if (fileName.includes(input)) {
+                    items[i].classList.remove('hidden');
+                } else {
+                    items[i].classList.add('hidden');
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
