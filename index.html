@@ -1,3 +1,4 @@
+
 ```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -10,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        / تعریف متغیرهای اصلی /
+        / تنظیمات متغیرها /
         :root {
             --bg-color: #f0f2f5;
             --container-bg: #ffffff;
@@ -22,7 +23,7 @@
             --border-color: #eee;
         }
 
-        / حالت تاریک */
+        / حالت تاریک /
         body.dark-mode {
             --bg-color: #121212;
             --container-bg: #1e1e1e;
@@ -34,9 +35,10 @@
             --border-color: #333;
         }
 
+         { box-sizing: border-box; } /* جلوگیری از مشکل عرض در موبایل */
+
         body {
             font-family: Tahoma, Arial, sans-serif;
-
             background-color: var(--bg-color);
             color: var(--text-main);
             display: flex;
@@ -47,7 +49,8 @@
             transition: background-color 0.4s ease, color 0.4s ease;
         }
 
-        /* دکمه حالت تاریک اصلاح شده /
+
+        /* دکمه حالت تاریک با انیمیشن چرخش /
         .mode-switcher {
             position: fixed;
             top: 15px;
@@ -66,36 +69,35 @@
             z-index: 1000;
             transition: transform 0.3s ease, background-color 0.4s ease;
         }
-        .mode-switcher:active { transform: scale(0.9); }
+        .mode-switcher i { transition: transform 0.5s ease; }
+        .mode-switcher.rotate i { transform: rotate(360deg); }
 
         h1 { margin-top: 50px; margin-bottom: 15px; font-size: 1.6em; text-align: center; }
 
-        / بخش فایل‌های ویژه /
+        / بخش فایل‌های ویژه اصلاح شده /
         .featured-card {
             width: 100%;
             max-width: 500px;
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            background: linear-gradient(135deg, #4b0082 0%, #2575fc 100%);
             color: white;
             padding: 20px;
             border-radius: 20px;
             margin-bottom: 25px;
-            box-shadow: 0 12px 25px rgba(37, 117, 252, 0.3);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
             display: flex;
             align-items: center;
             gap: 15px;
-            box-sizing: border-box;
         }
         .featured-card i { font-size: 2em; }
         .featured-info h3 { margin: 0; font-size: 1em; }
         .featured-info p { margin: 5px 0 0; font-size: 0.8em; opacity: 0.9; }
 
-        / نوار جستجو اصلاح شده /
+        / نوار جستجو /
         .search-container {
             width: 100%;
             max-width: 500px;
             position: relative;
             margin-bottom: 25px;
-            box-sizing: border-box;
         }
         .search-container i {
             position: absolute;
@@ -114,11 +116,10 @@
             font-size: 0.95em;
             outline: none;
             transition: all 0.3s ease;
-            box-sizing: border-box;
         }
-        .search-input:focus { border-color: var(--accent-color); box-shadow: 0 0 10px rgba(52, 152, 219, 0.2); }
+        .search-input:focus { border-color: var(--accent-color); }
 
-        / کانتینر اصلی */
+        / کانتینر اصلی /
         .main-container {
             width: 100%;
             max-width: 500px;
@@ -127,7 +128,6 @@
             box-shadow: var(--card-shadow);
             overflow: hidden;
             margin-bottom: 30px;
-            box-sizing: border-box;
         }
 
         .download-item {
@@ -148,14 +148,13 @@
         .icon-science { color: #2ecc71; }
 
         .text-info { display: flex; flex-direction: column; }
-        .file-name { font-weight: bold; color: var(--text-main); font-size: 0.95em; }
+        .file-name { font-weight: bold; font-size: 0.95em; }
         .file-desc { font-size: 0.75em; color: var(--text-sub); }
 
         .download-btn {
             background-color: #27ae60;
             color: white;
             text-decoration: none;
-
             width: 35px;
             height: 35px;
             border-radius: 10px;
@@ -167,18 +166,18 @@
         }
         .download-btn:hover { transform: translateY(-3px); background-color: #219150; }
 
-        /* بخش سوالات متداول */
+        / بخش سوالات متداول */
         .faq-container {
             width: 100%;
             max-width: 500px;
+
             background: var(--container-bg);
             padding: 20px;
             border-radius: 20px;
             box-shadow: var(--card-shadow);
             margin-bottom: 40px;
-            box-sizing: border-box;
         }
-        .faq-title { text-align: center; margin-bottom: 15px; font-size: 1.2em; color: var(--text-main); }
+        .faq-title { text-align: center; margin-bottom: 15px; font-size: 1.2em; }
         .faq-item {
             margin-bottom: 12px;
             padding: 12px;
@@ -192,10 +191,10 @@
         .hidden { display: none !important; }
     </style>
 </head>
-<body>
+<body id="body">
 
     <button class="mode-switcher" onclick="toggleMode()" id="modeBtn">
-        <i class="fas fa-moon"></i>
+        <i class="fas fa-moon" id="modeIcon"></i>
     </button>
 
     <h1><i class="fas fa-graduation-cap" style="color: var(--accent-color);"></i> پنل دانلود هوشمند</h1>
@@ -214,7 +213,6 @@
     </div>
 
     <div class="main-container" id="fileList">
-
         <div class="download-item">
             <div class="file-info">
                 <div class="file-icon icon-arabi"><i class="fas fa-book-open"></i></div>
@@ -247,18 +245,14 @@
             </div>
             <a href="files/science7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
         </div>
-
     </div>
 
     <div class="faq-container">
         <h2 class="faq-title">❓ سوالات متداول</h2>
-
         <div class="faq-item">
             <div class="faq-question"><i class="fas fa-check-circle" style="color: #2ecc71;"></i> آیا فایل‌ها رایگان هستند؟</div>
             <div class="faq-answer">بله، تمامی فایل‌ها رایگان و برای شما آماده شده‌اند.</div>
-
         </div>
-
         <div class="faq-item" style="border-right-color: #e67e22;">
             <div class="faq-question"><i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i> مشکل در دانلود؟</div>
             <div class="faq-answer">صفحه را رفرش کنید یا از مرورگر دیگری استفاده کنید.</div>
@@ -266,11 +260,10 @@
     </div>
 
     <script>
-        // تابع جستجوی اصلاح شده (با حذف فاصله‌های احتمالی)
         function searchFiles() {
             let input = document.getElementById('searchInput').value.trim().toLowerCase();
-            let items = document.getElementsByClassName('download-item');
 
+            let items = document.getElementsByClassName('download-item');
             for (let i = 0; i < items.length; i++) {
                 let fileName = items[i].getElementsByClassName('file-name')[0].innerText.toLowerCase();
                 if (fileName.includes(input)) {
@@ -281,21 +274,21 @@
             }
         }
 
-        // تابع تغییر حالت اصلاح شده
         function toggleMode() {
             const body = document.body;
             const btn = document.getElementById('modeBtn');
+            const icon = document.getElementById('modeIcon');
 
             body.classList.toggle('dark-mode');
+            btn.classList.toggle('rotate');
 
             if (body.classList.contains('dark-mode')) {
-                btn.innerHTML = '<i class="fas fa-sun"></i>';
+                icon.className = 'fas fa-sun';
             } else {
-                btn.innerHTML = '<i class="fas fa-moon"></i>';
+                icon.className = 'fas fa-moon';
             }
         }
     </script>
-
 </body>
 </html>
 ```
