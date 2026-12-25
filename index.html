@@ -27,41 +27,46 @@
             --item-hover: #252525;
             --border-color: #333;
         }
+
          { box-sizing: border-box; }
+
         body {
             font-family: Tahoma, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            transition: all 0.4s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 0;
-            margin: 0;
-            transition: background-color 0.4s ease, color 0.4s ease;
         }
+
+        /* نوار اخبار /
         .news-ticker {
             width: 100%;
             background: var(--accent-color);
             color: white;
-            padding: 8px 0;
+            padding: 10px 0;
             overflow: hidden;
-            font-size: 0.85em;
             white-space: nowrap;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         .ticker-content {
             display: inline-block;
             padding-right: 100%;
-            animation: ticker 20s linear infinite;
+            animation: ticker 25s linear infinite;
         }
         @keyframes ticker {
             0% { transform: translateX(100%); }
             100% { transform: translateX(-100%); }
         }
+
+        / دکمه حالت شب/روز */
         .mode-switcher {
             position: fixed;
-            top: 15px;
-            left: 15px;
+            top: 20px;
+            left: 20px;
             cursor: pointer;
             background: var(--container-bg);
             color: var(--text-main);
@@ -70,24 +75,22 @@
             border-radius: 50%;
             display: flex;
             align-items: center;
-
             justify-content: center;
             box-shadow: var(--card-shadow);
+
             border: none;
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .mode-switcher i { transition: transform 0.5s ease; }
-        .mode-switcher.rotate i { transform: rotate(360deg); }
+
         .content-wrapper {
             width: 100%;
             max-width: 500px;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
-        h1 { margin-top: 30px; margin-bottom: 15px; font-size: 1.6em; text-align: center; }
+
+        h1 { text-align: center; margin: 30px 0; }
+
         .featured-card {
             width: 100%;
             background: linear-gradient(135deg, #4b0082 0%, #2575fc 100%);
@@ -96,13 +99,9 @@
             border-radius: 20px;
             margin-bottom: 25px;
             box-shadow: 0 12px 25px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            gap: 15px;
         }
-        .featured-card i { font-size: 2em; }
-        .featured-info h3 { margin: 0; font-size: 1em; }
-        .featured-info p { margin: 5px 0 0; font-size: 0.8em; opacity: 0.9; }
+
+        /* جستجو /
         .search-container {
             width: 100%;
             position: relative;
@@ -111,9 +110,8 @@
         .search-container i {
             position: absolute;
             right: 15px;
-            top: 14px;
+            top: 15px;
             color: var(--accent-color);
-            z-index: 2;
         }
         .search-input {
             width: 100%;
@@ -122,86 +120,70 @@
             border: 2px solid var(--border-color);
             background: var(--container-bg);
             color: var(--text-main);
-            font-size: 0.95em;
             outline: none;
-            transition: 0.3s;
         }
-        .search-input:focus { border-color: var(--accent-color); }
-        .main-container {
-            width: 100%;
-            background: var(--container-bg);
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
-            overflow: hidden;
-            margin-bottom: 30px;
-        }
+
+        / لیست فایل‌ها /
         .download-item {
+            background: var(--container-bg);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
             transition: 0.3s;
         }
-        .download-item:hover { background-color: var(--item-hover); }
-        .download-item:last-child { border-bottom: none; }
-        .file-info { display: flex; align-items: center; gap: 12px; }
-        .file-icon { font-size: 1.3em; width: 30px; text-align: center; }
-        .icon-arabi { color: #e67e22; }
-        .icon-english { color: #3498db; }
-        .icon-science { color: #2ecc71; }
-        .icon-math { color: #9b59b6; }
-        .icon-farsi { color: #e74c3c; }
-        .text-info { display: flex; flex-direction: column; }
+        .download-item.hidden { display: none; }
         .file-name { font-weight: bold; font-size: 0.95em; }
-        .file-desc { font-size: 0.75em; color: var(--text-sub); }
-        .actions { display: flex; gap: 8px; }
-        .download-btn, .copy-btn {
-            width: 35px;
-            height: 35px;
-            border-radius: 10px;
+
+        .download-btn {
+            background-color: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            cursor: pointer;
+            border: none;
             display: flex;
             align-items: center;
-            justify-content: center;
-            transition: 0.3s;
-            text-decoration: none;
-            flex-shrink: 0;
+            gap: 5px;
         }
-        .download-btn { background-color: var(--success); color: white; }
-        .copy-btn { background-color: var(--accent-color); color: white; cursor: pointer; border: none; }
-        .download-btn:hover, .copy-btn:hover { transform: translateY(-3px); opacity: 0.9; }
-        .faq-container {
-            width: 100%;
-            background: var(--container-bg);
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
-            margin-bottom: 40px;
-        }
-        .faq-title { text-align: center; margin-bottom: 15px; font-size: 1.2em; }
-        .faq-item {
 
-            margin-bottom: 12px;
-            padding: 12px;
+        / سوالات متداول /
+        .faq-container { width: 100%; margin-top: 30px; }
+        .faq-title { font-size: 1.2em; margin-bottom: 15px; }
+        .faq-item {
+            background: var(--container-bg);
+            padding: 15px;
             border-radius: 10px;
-            background: var(--bg-color);
-            border-right: 4px solid var(--accent-color);
+            margin-bottom: 10px;
+            box-shadow: var(--card-shadow);
         }
-        .faq-question { font-weight: bold; font-size: 0.85em; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
-        .faq-answer { font-size: 0.8em; color: var(--text-sub); line-height: 1.5; }
+        .faq-question { font-weight: bold; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+        .faq-answer { font-size: 0.9em; color: var(--text-sub); }
+
+        / فوتر /
         footer {
             width: 100%;
-            padding: 30px 0;
-            text-align: center;
             background: var(--container-bg);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
             border-top: 1px solid var(--border-color);
-            margin-top: auto;
         }
-        .social-links { margin-bottom: 15px; display: flex; justify-content: center; gap: 20px; }
-        .social-links a { color: var(--text-sub); font-size: 1.5em; transition: 0.3s; }
-        .social-links a:hover { color: var(--accent-color); }
-        .copyright { font-size: 0.75em; color: var(--text-sub); }
-        .hidden { display: none !important; }
+        .social-links { margin-bottom: 15px; }
+        .social-links a {
+            color: var(--accent-color);
+            font-size: 1.5em;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .copyright { font-size: 0.8em; color: var(--text-sub); }
+
+        / Toast */
         #toast {
             visibility: hidden;
             min-width: 200px;
@@ -209,11 +191,12 @@
             color: #fff;
             text-align: center;
             border-radius: 5px;
-            padding: 10px;
+            padding: 16px;
             position: fixed;
-            z-index: 2000;
+            z-index: 1;
+            left: 50%;
             bottom: 30px;
-            font-size: 0.9em;
+            transform: translateX(-50%);
         }
         #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
         @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
@@ -224,91 +207,70 @@
 
     <div class="news-ticker">
         <div class="ticker-content">
-            🚀 خبر جدید: کتاب‌ فارسی هفتم منتشر شد! | 📚 فایل‌های ترم دوم در راه هستند... | ✨ با ما همراه باشید!
+
+            🚀 به مرکز هوشمند دانلود آزمون‌ها خوش آمدید! | فایل‌های جدید هر هفته اضافه می‌شوند | از دانلود مستقیم لذت ببرید...
         </div>
     </div>
 
-    <button class="mode-switcher" onclick="toggleMode()" id="modeBtn">
-        <i class="fas fa-moon" id="modeIcon"></i>
+    <button class="mode-switcher" onclick="toggleMode()">
+        <i id="modeIcon" class="fas fa-moon"></i>
     </button>
 
     <div class="content-wrapper">
-        <h1><i class="fas fa-graduation-cap" style="color: var(--accent-color);"></i> پنل دانلود هوشمند</h1>
+        <h1><i class="fas fa-graduation-cap"></i> مرکز دانلود آزمون‌ها</h1>
 
         <div class="featured-card">
-            <i class="fas fa-star"></i>
-            <div class="featured-info">
-                <h3>فایل ویژه هفته!</h3>
-                <p>کتاب علوم هفتم با کیفیت بالا.</p>
-            </div>
+            <h3><i class="fas fa-star"></i> بخش ویژه</h3>
+            <p>جدیدترین آزمون‌های استانداردی که آماده دانلود هستند.</p>
         </div>
 
         <div class="search-container">
             <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" class="search-input" placeholder="نام درس را جستجو کن..." onkeyup="searchFiles()">
+            <input type="text" id="searchInput" class="search-input" placeholder="جستجوی آزمون..." onkeyup="searchFiles()">
         </div>
 
-        <div class="main-container" id="fileList">
-            <!-- فایل‌های قبلی -->
+        <div id="examList">
+            <!-- لیست فایل‌های شما از روی عکس -->
             <div class="download-item">
-                <div class="file-info">
-                    <div class="file-icon icon-arabi"><i class="fas fa-book-open"></i></div>
-                    <div class="text-info">
-                        <span class="file-name">عربی هفتم</span>
-                        <span class="file-desc">نسخه جدید و کامل</span>
-                    </div>
-                </div>
-                <div class="actions">
-                    <button class="copy-btn" onclick="copyLink('files/arabi7.pdf')" title="کپی لینک"><i class="fas fa-link"></i></button>
-                    <a href="files/arabi7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
-                </div>
+                <div class="file-name">arabi7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/arabi7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
             </div>
 
             <div class="download-item">
-                <div class="file-info">
-                    <div class="file-icon icon-english"><i class="fas fa-language"></i></div>
-                    <div class="text-info">
-                        <span class="file-name">انگلیسی هفتم</span>
-                        <span class="file-desc">کتاب اصلی (ترم اول)</span>
-                    </div>
-                </div>
-
-                <div class="actions">
-                    <button class="copy-btn" onclick="copyLink('files/english7.pdf')" title="کپی لینک"><i class="fas fa-link"></i></button>
-                    <a href="files/english7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
-                </div>
+                <div class="file-name">as man ta khoda7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/as man ta khoda7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
             </div>
 
             <div class="download-item">
-                <div class="file-info">
-                    <div class="file-icon icon-science"><i class="fas fa-flask"></i></div>
-                    <div class="text-info">
-                        <span class="file-name">علوم هفتم</span>
-                        <span class="file-desc">چاپ امسال و خلاصه شده</span>
-                    </div>
-                </div>
-                <div class="actions">
-                    <button class="copy-btn" onclick="copyLink('files/science7.pdf')" title="کپی لینک"><i class="fas fa-link"></i></button>
-                    <a href="files/science7.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
-                </div>
+                <div class="file-name">english7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/english7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
             </div>
 
-            <!-- فایل‌های جدید با اصلاح اسم فایل فارسی -->
-         
+            <div class="download-item">
+                <div class="file-name">farsi7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/farsi7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
+            </div>
 
             <div class="download-item">
-                <div class="file-info">
-                    <div class="file-icon icon-farsi"><i class="fas fa-pen-nib"></i></div>
-                    <div class="text-info">
-                        <span class="file-name">فارسی هفتم</span>
-                        <span class="file-desc">نسخه جدید و با کیفیت</span>
-                    </div>
-                </div>
-                <div class="actions">
-                    <!-- اینجا اسم فایل از farsi7.pdf به farsi.pdf تغییر کرد -->
-                    <button class="copy-btn" onclick="copyLink('files/farsi7.pdf')" title="کپی لینک"><i class="fas fa-link"></i></button>
-                    <a href="files/farsi.pdf" class="download-btn" download><i class="fas fa-download"></i></a>
-                </div>
+                <div class="file-name">negaresh7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/negaresh7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
+            </div>
+
+            <div class="download-item">
+                <div class="file-name">science7.pdf</div>
+                <button class="download-btn" onclick="copyLink('files/science7.pdf')">
+                    <i class="fas fa-copy"></i> کپی لینک
+                </button>
             </div>
         </div>
 
@@ -318,7 +280,7 @@
                 <div class="faq-question"><i class="fas fa-check-circle" style="color: #2ecc71;"></i> آیا فایل‌ها رایگان هستند؟</div>
                 <div class="faq-answer">بله، تمامی فایل‌ها رایگان و برای شما آماده شده‌اند.</div>
             </div>
-            <div class="faq-item" style="border-right-color: #e67e22;">
+            <div class="faq-item">
                 <div class="faq-question"><i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i> مشکل در دانلود؟</div>
                 <div class="faq-answer">صفحه را رفرش کنید یا از مرورگر دیگری استفاده کنید.</div>
             </div>
@@ -334,8 +296,8 @@
         <div class="copyright">
             ©️ تمامی حقوق برای پنل هوشمند محفوظ است
         </div>
-
     </footer>
+
 
     <div id="toast">لینک کپی شد! ✅</div>
 
@@ -355,10 +317,8 @@
 
         function toggleMode() {
             const body = document.body;
-            const btn = document.getElementById('modeBtn');
             const icon = document.getElementById('modeIcon');
             body.classList.toggle('dark-mode');
-            btn.classList.toggle('rotate');
             if (body.classList.contains('dark-mode')) {
                 icon.className = 'fas fa-sun';
             } else {
